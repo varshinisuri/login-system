@@ -1,0 +1,18 @@
+import time
+correct_password = "Secure123"
+max_attempts = 3
+lock_time = 10
+attempts = 0
+while True:
+    password = input("Enter Password: ")
+    if password == correct_password:
+        print("Login Successful!")
+        break
+    else:
+        attempts += 1
+        print("Incorrect Password!")
+        if attempts >= max_attempts:
+            print(f"Too many failed attempts. Account locked for {lock_time} seconds.")
+            time.sleep(lock_time)
+            attempts = 0
+            print("You can try again now.")
